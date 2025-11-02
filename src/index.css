@@ -1,0 +1,383 @@
+/* =======================
+   General Reset & Body
+======================= */
+* {
+  margin:0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+}
+
+
+.section-wrapper {
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.blur {
+  filter: blur(6px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+section {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+
+/* =======================
+   Floating Background Shapes
+======================= */
+#background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: float 15s linear infinite;
+}
+
+.shape.small { width: 20px; height: 20px; background: #ff6b6b; }
+.shape.medium { width: 50px; height: 50px; background: #feca57; }
+.shape.large { width: 80px; height: 80px; background: #48dbfb; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) translateX(0); }
+  50% { transform: translateY(50vh) translateX(50px); }
+  100% { transform: translateY(-100vh) translateX(0); }
+}
+
+/* =======================
+   Container
+======================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Card
+======================= */
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 25px;
+  padding: 2rem;
+  margin: 2rem 0;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* =======================
+   Headings
+======================= */
+h1, h2, h3 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+/* =======================
+   Links
+======================= */
+a {
+  color: #48dbfb;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #feca57;
+}
+
+/* =======================
+   Buttons
+======================= */
+button {
+  padding: 0.8rem 2rem;
+  background: #ff6b6b;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #feca57;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+/* =======================
+   Header Navigation
+======================= */
+header nav a {
+  margin-left: 15px;
+}
+
+/* =======================
+   Footer
+======================= */
+footer {
+  text-align: center;
+}
+
+/* =======================
+   Responsive Design
+======================= */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  button {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header nav a {
+    display: block;
+    margin: 0.5rem 0;
+  }
+}
+
+/* =======================
+   About Section Background
+======================= */
+#about {
+  background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dark overlay for readability */
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#about h2,
+#about p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Projects Section Background
+======================= */
+#projects {
+  background: url("https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1200&q=80")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dark overlay for readability */
+#projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#projects h2,
+#projects p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Certifications Section Background
+======================= */
+#certifications {
+  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dark overlay for readability */
+#certifications::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#certifications h2,
+#certifications p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Skills Section Background
+======================= */
+#skills {
+  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dark overlay for readability */
+#skills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#skills h2,
+#skills p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Contact Us Section Background
+======================= */
+#contact {
+  background: url("https://th.bing.com/th/id/OIP.NyanGDy63oAMXUQUfaQ28QHaE7?w=281&h=134&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+* Subtle dark overlay for readability */
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#contact h2,
+#contact p {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================
+   Experience Section Background
+======================= */
+#experience {
+  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
+    no-repeat center center/cover;
+  color: #fff;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dark overlay for readability */
+#experience::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
+  backdrop-filter: blur(6px); /* apply blur to background image */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+/* Ensures your text stays above the overlay */
+#experience h2,
+#experience p {
+  position: relative;
+  z-index: 1;
+}
+
+.fade-out {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
