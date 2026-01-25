@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harish S Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+        /* Resume Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            background-color: #525659;
+            /* Grey background for viewer */
+            font-family: 'Merriweather', serif;
+            /* Serif font similar to screenshot */
+            font-size: 11pt;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page {
+            background: white;
+            width: 210mm;
+            /* A4 width */
+            min-height: 297mm;
+            /* A4 height */
+            padding: 30px 50px;
+            /* Reduced vertical padding */
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24pt;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        h2 {
+            font-size: 12pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 3px;
+            margin-top: 18px;
+            /* Reduced margin */
+            margin-bottom: 8px;
+            /* Reduced margin */
+            color: #000;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: #000;
+        }
+
+        .subtitle {
+            font-size: 12pt;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            font-size: 10pt;
+            color: #333;
+            margin-bottom: 15px;
+            /* Reduced margin */
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .contact-left {
+            text-align: left;
+        }
+
+        .contact-right {
+            text-align: right;
+        }
+
+        p {
+            line-height: 1.4;
+            margin-bottom: 6px;
+            /* Reduced margin */
+            color: #333;
+            text-align: justify;
+        }
+
+        /* Lists */
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 8px;
+            /* Reduced margin */
+        }
+
+        li {
+            margin-bottom: 3px;
+            /* Reduced margin */
+            line-height: 1.35;
+            /* Slightly tighter line height */
+            color: #333;
+        }
+
+        /* Skills Grid */
+        .skills-list li {
+            font-weight: 700;
+            list-style: none;
+            /* Custom bullet handled manually or use standard */
+            margin-left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-dots {
+            color: #999;
+            letter-spacing: 2px;
+            font-size: 14pt;
+        }
+
+        .skill-dots span {
+            color: #333;
+            /* Filled dot color */
+        }
+
+        /* Experience Header */
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 11pt;
+        }
+
+        .job-company {
+            font-style: italic;
+            font-size: 10pt;
+            color: #444;
+        }
+
+        .job-date {
+            font-style: italic;
+            font-size: 10pt;
+            text-align: right;
+        }
+
+        a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        /* Print Settings */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                print-color-adjust: exact;
+            }
+
+            @page {
+                margin: 0;
+                size: A4;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page 1 -->
+    <div class="page">
+        <h1>Harish S</h1>
+        <div class="subtitle">Software and Cloud Engineer</div>
+
+        <div class="contact-info">
+            <div class="contact-left">
+                Chennai, India<br>
+                9444225944
+            </div>
+            <div class="contact-right">
+                harish2001gs@gmail.com
+            </div>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+            <li>As a passionate and driven technology enthusiast, I am eager to contribute my skills as an Associate
+                Cloud Engineer, Agile Tester, or Software Engineer. With a strong foundation in cloud technologies,
+                agile methodologies, and software development, I am excited about the opportunity to join your dynamic
+                team. I am committed to delivering innovative solutions and collaborating effectively to drive success
+                and enhance user experiences. Let's build the future together!</li>
+        </ul>
+
+        <h2>Experience</h2>
+
+        <!-- Job 1 -->
+        <div class="job-header">
+            <div class="job-title">Software Engineer</div>
+            <div class="job-date">Nov 2024 — Current</div>
+        </div>
+        <div class="job-company" style="margin-bottom: 5px;">Virtusa, Chennai</div>
+        <ul>
+            <li>Optimized code, reducing load times by 50% for enhanced user experience.</li>
+            <li>Mentored junior developers, fostering a culture of continuous learning.</li>
+            <li>Led a team of 5 engineers, delivering projects 20% ahead of schedule.</li>
+            <li>Developed scalable applications, boosting user engagement by 30%.</li>
+            <li>Implemented automated testing, reducing manual effort by 40%.</li>
+        </ul>
+
+        <!-- Job 2 -->
+        <div class="job-header">
+            <div class="job-title">Associate Cloud Engineer</div>
+            <div class="job-date">Jan 2024 — Sep 2024</div>
+        </div>
+        <div class="job-company" style="margin-bottom: 5px;">Virtusa, Chennai</div>
+        <ul>
+            <li>Optimized cloud resource usage, saving 20% on operational costs.</li>
+            <li>Collaborated with cross-functional teams to enhance project delivery.</li>
+            <li>Developed training materials, empowering teams with cloud knowledge.</li>
+            <li>Utilized data analytics to drive informed cloud strategy decisions.</li>
+            <li>Achieved cloud certification, enhancing team credibility and expertise.</li>
+        </ul>
+
+        <!-- Job 3 -->
+        <div class="job-header">
+            <div class="job-title">Web Developer Trainee</div>
+            <div class="job-date">Sep 2022 — Feb 2023</div>
+        </div>
+        <div class="job-company" style="margin-bottom: 5px;">TCS, Chennai</div>
+        <ul>
+            <li>Built dynamic and responsive web pages using HTML, CSS, and JavaScript.</li>
+            <li>Collaborated in a team of 5 to develop a student attendance dashboard for a client.</li>
+            <li>Optimized website performance, reducing page load time by 20%.</li>
+            <li>Participated in code reviews and implemented UI/UX feedback to improve design consistency.</li>
+            <li>Gained hands-on experience with version control using Git and GitHub for collaborative development.</li>
+        </ul>
+
+        <!-- Job 4 -->
+        <div class="job-header">
+            <div class="job-title">Data Analyst Intern</div>
+            <div class="job-date">Jun 2021 — May 2022</div>
+        </div>
+        <div class="job-company" style="margin-bottom: 5px;">Innomatics Research Labs, Hyderab</div>
+        <ul>
+            <li>Worked on end-to-end data analysis processes — from data extraction and preprocessing to visualization
+                and reporting.</li>
+            <li>Utilized Python, SQL, and Power BI to derive insights from structured and unstructured data.</li>
+            <li>Automated repetitive data workflows using Pandas and NumPy, improving analysis efficiency by 30%.</li>
+            <li>Presented findings to stakeholders through clear, interactive dashboards.</li>
+        </ul>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+        <h2>Education</h2>
+        <div class="job-header">
+            <div class="job-title">B Tech in Computer Science and Business System, Chennai</div>
+            <div class="job-date">2019 — 2023</div>
+        </div>
+        <div style="margin-bottom: 5px;">Rajalakshmi Engineering College</div>
+        <div>CGPA: 9.3</div>
+
+        <h2>Skills</h2>
+        <ul class="skills-list" style="list-style: disc;">
+            <!-- Note: Simulating the dots with unicode chars for simplicity in HTML print -->
+            <li>Software Engineering: SQL, OOP, DSA (Basics), REST <span class="skill-dots"><span>❖❖❖</span>❖❖</span>
+            </li>
+            <li>Databases: Data Modeling, Query Optimization <span class="skill-dots"><span>❖❖❖</span>❖❖</span></li>
+            <li>Cloud: Cloud Storage, Cloud Monitoring <span class="skill-dots"><span>❖❖❖</span>❖❖</span></li>
+            <li>Tools: Git, GitHub, Figma <span class="skill-dots"><span>❖❖❖❖</span>❖</span></li>
+            <li>Testing: Manual & Agile Testing (ISTQB) <span class="skill-dots"><span>❖❖❖❖</span>❖</span></li>
+        </ul>
+        <!-- I used unicode diamonds approx. matching. The image has 5-point scale. -->
+
+        <h2>Websites and Social Links</h2>
+        <div style="margin-bottom: 5px;">Portfolio Website: <a
+                href="https://harish2001gs.github.io/My-Portfolio/">https://harish2001gs.github.io/My-Portfolio/</a>
+        </div>
+        <div style="margin-bottom: 5px;">Linkedin: <a
+                href="https://www.linkedin.com/in/harish-s-7289431aa/">https://www.linkedin.com/in/harish-s-7289431aa/</a>
+        </div>
+        <div>Github: <a href="https://github.com/harish2001gs">https://github.com/harish2001gs</a></div>
+
+        <h2>Certifications</h2>
+        <ul style="list-style: none; margin-left: 0;">
+            <li>Associate Cloud Engineer, Google</li>
+            <li>Prof Data Engineer, Google</li>
+            <li>Fundamentals of SQL, Oracle</li>
+            <li>Machine Learning Onramp, MathWorks</li>
+            <li>Deep Learning Onramp, MathWorks</li>
+            <li>ISTQB Foundation level, ISTQB</li>
+            <li>ISTQB Agile Tester, ISTQB</li>
+        </ul>
+    </div>
+
+</body>
+
+</html>

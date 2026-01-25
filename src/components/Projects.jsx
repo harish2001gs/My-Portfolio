@@ -15,7 +15,7 @@ const Projects = () => {
     {
       title: "Personalized Discussion Posting System",
       description: "Made with django framework integration with Gen-AI",
-      link: "https://github.com/harish2001gs/personalized-discussion-posting",
+      link: "https://github.com/harish2001gs/AI_Student_Forum",
     },
     {
       title: "Music Recommender System",
