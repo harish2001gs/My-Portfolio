@@ -9,6 +9,8 @@ const Certifications = () => {
       <p>Fundamentals of SQL, Oracle</p>
       <p>Machine Learning Onramp, Mathworks</p>
       <p>Deep Learning Onramp, Mathworks</p>
+      <p>ISTQB Foundation level, ISTQB</p>
+      <p>ISTQB Agile Tester, ISTQB</p>
     </section>
   );
 };

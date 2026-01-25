@@ -1,16 +1,33 @@
 /* =======================
    General Reset & Body
 ======================= */
+:root {
+  --bg-color: #030712;
+  /* Deepest blue/black */
+  --text-color: #f8fafc;
+  --accent-primary: #38bdf8;
+  /* Sky blue */
+  --accent-secondary: #818cf8;
+  /* Indigo */
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
 * {
-  margin:0;
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
-  color: #fff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  /* Subtle radial gradient for depth */
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 25%);
+  color: var(--text-color);
   overflow-x: hidden;
   min-height: 100vh;
   line-height: 1.6;
@@ -19,33 +36,10 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-
 }
-
-
-.section-wrapper {
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.blur {
-  filter: blur(6px);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-section {
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 30px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-  text-align: center;
-}
-
 
 /* =======================
-   Floating Background Shapes
+   Floating Background Shapes (Updated)
 ======================= */
 #background {
   position: fixed;
@@ -53,29 +47,60 @@ section {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .shape {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.5;
-  animation: float 15s linear infinite;
+  filter: blur(80px);
+  /* Strong blur for 'orb' effect */
+  opacity: 0.4;
+  animation: float 20s infinite alternate ease-in-out;
 }
 
-.shape.small { width: 20px; height: 20px; background: #ff6b6b; }
-.shape.medium { width: 50px; height: 50px; background: #feca57; }
-.shape.large { width: 80px; height: 80px; background: #48dbfb; }
+.shape.small {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-primary);
+  top: 10%;
+  left: -50px;
+}
+
+.shape.medium {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-secondary);
+  bottom: 0;
+  right: -100px;
+  animation-duration: 25s;
+}
+
+.shape.large {
+  width: 250px;
+  height: 250px;
+  background: #c084fc;
+  /* Purple */
+  top: 40%;
+  left: 40%;
+  opacity: 0.2;
+  animation-duration: 22s;
+}
 
 @keyframes float {
-  0% { transform: translateY(100vh) translateX(0); }
-  50% { transform: translateY(50vh) translateX(50px); }
-  100% { transform: translateY(-100vh) translateX(0); }
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(30px, 50px) scale(1.1);
+  }
 }
 
 /* =======================
-   Container
+   Container & Layout
 ======================= */
 .container {
   max-width: 1200px;
@@ -85,299 +110,267 @@ section {
   z-index: 1;
 }
 
-/* =======================
-   Card
-======================= */
-.card {
-  background: rgba(255,255,255,0.05);
-  border-radius: 25px;
-  padding: 2rem;
-  margin: 2rem 0;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 20px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
+.content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.card:hover {
-  transform: translateY(-10px);
+.section-wrapper {
+  transition: all 0.5s ease;
+  margin-bottom: 2rem;
+}
+
+.blur {
+  filter: blur(4px) grayscale(80%);
+  opacity: 0.4;
+  transform: scale(0.98);
+  pointer-events: none;
 }
 
 /* =======================
-   Headings
+   Glassmorphism Card Style
 ======================= */
-h1, h2, h3 {
-  margin-bottom: 1rem;
+section {
+  padding: 50px;
+  border-radius: 24px;
+
+  /* Glass Effect */
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+
+  text-align: left;
+  /* More professional alignment */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Specific Section overrides if needed, but keeping unified style */
+
+/* =======================
+   Typography
+======================= */
+h1,
+h2,
+h3 {
+  color: #fff;
+  margin-bottom: 1.5rem;
   font-weight: 700;
-  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  letter-spacing: -0.5px;
 }
 
-/* =======================
-   Links
-======================= */
+h2 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  margin-bottom: 2rem;
+  width: 100%;
+  text-align: center;
+}
+
+p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  /* Slate 300 */
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
 a {
-  color: #48dbfb;
+  color: var(--accent-primary);
   text-decoration: none;
-  transition: color 0.3s;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
 }
 
 a:hover {
-  color: #feca57;
+  color: var(--accent-secondary);
 }
 
 /* =======================
    Buttons
 ======================= */
 button {
-  padding: 0.8rem 2rem;
-  background: #ff6b6b;
+  padding: 0.9rem 2.5rem;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   border: none;
   border-radius: 50px;
   color: white;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
 }
 
 button:hover {
-  background: #feca57;
-  transform: scale(1.1);
-  box-shadow: 0 0 15px rgba(255,255,255,0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(129, 140, 248, 0.4);
 }
 
 /* =======================
    Header Navigation
 ======================= */
-header nav a {
-  margin-left: 15px;
+header {
+  padding: 20px 0;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  /* Glassmorphism for Header */
+  background: rgba(3, 7, 18, 0.8);
+  /* Dark semi-transparent */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+header .title-container {
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header .tagline {
+  font-size: 1rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+header nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+header nav a:hover {
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
 }
 
 /* =======================
-   Footer
+   Contact Icons
 ======================= */
-footer {
-  text-align: center;
+#contact .icons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+#contact a {
+  transition: transform 0.2s ease;
+}
+
+#contact a:hover {
+  transform: scale(1.2);
 }
 
 /* =======================
-   Responsive Design
+   Responsive
 ======================= */
 @media (max-width: 768px) {
-  .container {
-    padding: 1rem;
+  section {
+    padding: 30px;
+    margin: 20px 10px;
   }
 
-  .card {
-    padding: 1.5rem;
-  }
-
-  button {
-    padding: 0.6rem 1.5rem;
-    font-size: 0.9rem;
-  }
-
-  header {
-    flex-direction: column;
-    text-align: center;
+  h2 {
+    font-size: 2rem;
   }
 
   header nav a {
     display: block;
-    margin: 0.5rem 0;
+    margin: 10px 0;
   }
+
 }
 
 /* =======================
-   About Section Background
+   Projects Grid
 ======================= */
-#about {
-  background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80")
-    no-repeat center center/cover;
+.project-category {
+  margin-bottom: 4rem;
+  width: 100%;
+}
+
+.category-title {
+  text-align: left;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--accent-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+  width: 100%;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  margin: 0;
+  /* Override generic card margin */
+  padding: 2rem;
+  /* Keep generic padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  text-align: left;
+}
+
+.project-card h4 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
   color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
+  font-weight: 600;
 }
 
-/* Subtle dark overlay for readability */
-#about::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
+.project-card p {
+  flex-grow: 1;
+  /* Pushes the link to the bottom */
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: #cad5e1;
 }
 
-/* Ensures your text stays above the overlay */
-#about h2,
-#about p {
-  position: relative;
-  z-index: 1;
+.project-link {
+  display: inline-block;
+  margin-top: auto;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
 }
-
-/* =======================
-   Projects Section Background
-======================= */
-#projects {
-  background: url("https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1200&q=80")
-    no-repeat center center/cover;
-  color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Subtle dark overlay for readability */
-#projects::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
-}
-
-/* Ensures your text stays above the overlay */
-#projects h2,
-#projects p {
-  position: relative;
-  z-index: 1;
-}
-
-/* =======================
-   Certifications Section Background
-======================= */
-#certifications {
-  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
-    no-repeat center center/cover;
-  color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Subtle dark overlay for readability */
-#certifications::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
-}
-
-/* Ensures your text stays above the overlay */
-#certifications h2,
-#certifications p {
-  position: relative;
-  z-index: 1;
-}
-
-/* =======================
-   Skills Section Background
-======================= */
-#skills {
-  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
-    no-repeat center center/cover;
-  color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Subtle dark overlay for readability */
-#skills::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
-}
-
-/* Ensures your text stays above the overlay */
-#skills h2,
-#skills p {
-  position: relative;
-  z-index: 1;
-}
-
-/* =======================
-   Contact Us Section Background
-======================= */
-#contact {
-  background: url("https://th.bing.com/th/id/OIP.NyanGDy63oAMXUQUfaQ28QHaE7?w=281&h=134&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3")
-    no-repeat center center/cover;
-  color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-* Subtle dark overlay for readability */
-#contact::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
-}
-
-/* Ensures your text stays above the overlay */
-#contact h2,
-#contact p {
-  position: relative;
-  z-index: 1;
-}
-
-/* =======================
-   Experience Section Background
-======================= */
-#experience {
-  background: url("https://tse3.mm.bing.net/th/id/OIP.6sJj4-EEix4P4zGhS1C_8QHaEa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3")
-    no-repeat center center/cover;
-  color: #fff;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Subtle dark overlay for readability */
-#experience::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7); /* slightly lighter for blur effect */
-  backdrop-filter: blur(6px); /* apply blur to background image */
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 0;
-  border-radius: 20px;
-}
-
-/* Ensures your text stays above the overlay */
-#experience h2,
-#experience p {
-  position: relative;
-  z-index: 1;
-}
-
-.fade-out {
-  animation: fadeOut 1s forwards;
-}
-
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-

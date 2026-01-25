@@ -4,14 +4,14 @@ const experiences = [
   {
     role: "Associate Software Developer",
     company: "Virtusa",
-    duration: "Nov 2024 – Present",
+    duration: "Jun 2025 – Present",
     description: [
-    "Developed and maintained dynamic, responsive web applications using Angular and TypeScript.",
-    "Integrated RESTful APIs and implemented reusable UI components for scalable front-end architecture.",
-    "Worked on deployment and application management using Red Hat OpenShift for containerized microservices.",
-    "Collaborated with backend teams to ensure seamless communication between front-end and cloud-based services.",
-    "Optimized application performance, improving load times and enhancing user experience across devices.",
-    "Participated in Agile development cycles, contributing to sprint planning, code reviews, and testing phases."        
+      "Developed and maintained dynamic, responsive web applications using Angular and TypeScript.",
+      "Integrated RESTful APIs and implemented reusable UI components for scalable front-end architecture.",
+      "Worked on deployment and application management using Red Hat OpenShift for containerized microservices.",
+      "Collaborated with backend teams to ensure seamless communication between front-end and cloud-based services.",
+      "Optimized application performance, improving load times and enhancing user experience across devices.",
+      "Participated in Agile development cycles, contributing to sprint planning, code reviews, and testing phases."
     ],
   },
 
@@ -20,11 +20,11 @@ const experiences = [
     company: "Virtusa",
     duration: "Jan 2024 – Sep 2024",
     description: [
-    "Deployed and managed scalable cloud solutions using Google Cloud Platform (GCP), including Compute Engine, Cloud Functions, and Cloud Storage.",
-    "Assisted in automating infrastructure provisioning using Terraform and CI/CD pipelines, improving deployment efficiency by 35%.",
-    "Monitored cloud performance and optimized resource utilization to reduce operational costs.",
-    "Collaborated with software developers to containerize applications using Docker and orchestrate them via Kubernetes.",
-    "Implemented security best practices such as IAM role-based access control and data encryption for cloud services.",
+      "Deployed and managed scalable cloud solutions using Google Cloud Platform (GCP), including Compute Engine, Cloud Functions, and Cloud Storage.",
+      "Assisted in automating infrastructure provisioning using Terraform and CI/CD pipelines, improving deployment efficiency by 35%.",
+      "Monitored cloud performance and optimized resource utilization to reduce operational costs.",
+      "Collaborated with software developers to containerize applications using Docker and orchestrate them via Kubernetes.",
+      "Implemented security best practices such as IAM role-based access control and data encryption for cloud services.",
     ],
   },
   {
@@ -32,11 +32,11 @@ const experiences = [
     company: "TCS",
     duration: "Sep 2022 – Feb 2023",
     description: [
-    "Built dynamic and responsive web pages using HTML, CSS, and JavaScript.",
-    "Collaborated in a team of 5 to develop a student attendance dashboard for a client.",
-    "Optimized website performance, reducing page load time by 20%.",
-    "Participated in code reviews and implemented UI/UX feedback to improve design consistency.",
-    "Gained hands-on experience with version control using Git and GitHub for collaborative development."
+      "Built dynamic and responsive web pages using HTML, CSS, and JavaScript.",
+      "Collaborated in a team of 5 to develop a student attendance dashboard for a client.",
+      "Optimized website performance, reducing page load time by 20%.",
+      "Participated in code reviews and implemented UI/UX feedback to improve design consistency.",
+      "Gained hands-on experience with version control using Git and GitHub for collaborative development."
     ],
   },
   {

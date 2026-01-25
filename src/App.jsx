@@ -19,7 +19,6 @@ function App() {
   };
 
   if (!entered) {
-    // 👈 Show Welcome page first
     return <Welcome onEnter={() => setEntered(true)} />;
   }
 
@@ -53,4 +52,3 @@ function App() {
 
 export default App;
 
- 
